@@ -62,9 +62,13 @@ function showProfileSetup(user) {
 }
 
 function openChat(user) {
-  emptyChat.hidden = true;
-  activeChat.hidden = false;
-  if (openConversation) openConversation(user);
+  if (!user?.id) return;
+  const params = new URLSearchParams({
+    user: user.id,
+    username: user.username || '',
+    name: user.display_name || user.username || 'Nexa User'
+  });
+  window.location.href = `./chat.html?${params.toString()}`;
 }
 
 function formatChatTime(value) {
