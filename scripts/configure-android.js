@@ -22,7 +22,7 @@ if (manifest.includes('android:host="auth-callback"')) {
   process.exit(0);
 }
 
-const activityPattern = /(<activity\\b[^>]*android:name="[^"]*MainActivity"[^>]*>)/;
+const activityPattern = /(<activity\b[^>]*android:name="[^"]*MainActivity"[^>]*>)/;
 
 if (!activityPattern.test(manifest)) {
   throw new Error('MainActivity entry not found in AndroidManifest.xml.');
