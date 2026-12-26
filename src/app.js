@@ -9,6 +9,7 @@ import {
 import { initUserSearch } from './search.js';
 import { getMyProfile, saveUsername } from './profile.js';
 import { initChat } from './chat.js';
+import { supabase } from './supabase.js';
 
 const authScreen = document.getElementById('auth-screen');
 const appScreen = document.getElementById('app-screen');
@@ -26,6 +27,12 @@ const activeChat = document.getElementById('active-chat');
 const chatHeaderName = document.getElementById('chat-header-name');
 const chatHeaderUsername = document.getElementById('chat-header-username');
 const messagesContainer = document.getElementById('messages-container');
+const recentChatsList = document.getElementById('recent-chats-list');
+const searchResultsList = document.getElementById('conversations-list');
+const searchWrap = document.getElementById('search-wrap');
+const searchInput = document.getElementById('user-search-input');
+const newChatButton = document.getElementById('new-chat-btn');
+const sidebarTitle = document.getElementById('sidebar-title');
 
 const profileForm = document.getElementById('profile-setup-form');
 const usernameInput = document.getElementById('username-input');
@@ -57,10 +64,55 @@ function showProfileSetup(user) {
 function openChat(user) {
   emptyChat.hidden = true;
   activeChat.hidden = false;
+  if (openConversation) openConversation(user);
+}
 
-  if (openConversation) {
-    openConversation(user);
+function formatChatTime(value) {
+  if (!value) return '';
+  const date = new Date(value);
+  const today = new Date();
+  if (date.toDateString() === today.toDateString()) {
+    return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   }
+  return date.toLocaleDateString([], { day: 'numeric', month: 'short' });
+}
+
+async function loadRecentChats() {
+  recentChatsList.innerHTML = '<p class="muted-text">Loading chats...</p>';
+  const { data, error } = await supabase.rpc('get_recent_chats');
+
+  if (error) {
+    console.error('Recent chats error:', error);
+    recentChatsList.innerHTML = '<p class="muted-text">Could not load chats. Please refresh.</p>';
+    return;
+  }
+
+  if (!data?.length) {
+    recentChatsList.innerHTML = '<p class="muted-text">No chats yet. Tap + New chat to find someone.</p>';
+    return;
+  }
+
+  recentChatsList.innerHTML = data.map(chat => {
+    const name = chat.display_name || chat.username || 'Nexa User';
+    const initial = name.charAt(0).toUpperCase();
+    const preview = chat.last_message || 'Start a conversation';
+    const safe = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+    })[char]);
+    return `
+      <button class="recent-chat-item" type="button" data-chat-user-id="${safe(chat.user_id)}"
+        data-chat-username="${safe(chat.username || '')}" data-chat-name="${safe(name)}">
+        <span class="avatar-placeholder">${safe(initial)}</span>
+        <span class="recent-chat-copy">
+          <span class="recent-chat-top">
+            <strong>${safe(name)}</strong>
+            <span class="recent-chat-time">${safe(formatChatTime(chat.last_message_at))}</span>
+          </span>
+          <span class="recent-chat-preview">${safe(preview)}</span>
+        </span>
+      </button>
+    `;
+  }).join('');
 }
 
 function showApp(user, profile) {
@@ -80,6 +132,7 @@ function showApp(user, profile) {
     initUserSearch(openChat);
     searchInitialized = true;
   }
+  loadRecentChats();
 }
 
 async function handleAuthenticatedUser(user) {
@@ -99,6 +152,28 @@ async function handleAuthenticatedUser(user) {
     showLogin('Unable to load your profile. Please refresh.');
   }
 }
+
+newChatButton.addEventListener('click', () => {
+  const opening = searchWrap.hidden;
+  searchWrap.hidden = !opening;
+  searchResultsList.hidden = !opening;
+  recentChatsList.hidden = opening;
+  newChatButton.setAttribute('aria-expanded', String(opening));
+  newChatButton.textContent = opening ? '← Back to chats' : '＋ New chat';
+  sidebarTitle.textContent = opening ? 'New chat' : 'Chats';
+  if (opening) searchInput.focus();
+  else searchInput.value = '';
+});
+
+recentChatsList.addEventListener('click', event => {
+  const button = event.target.closest('[data-chat-user-id]');
+  if (!button) return;
+  openChat({
+    id: button.dataset.chatUserId,
+    username: button.dataset.chatUsername,
+    display_name: button.dataset.chatName
+  });
+});
 
 loginButton.addEventListener('click', async () => {
   loginButton.disabled = true;
