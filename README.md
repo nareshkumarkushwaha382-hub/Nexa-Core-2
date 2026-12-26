@@ -2,11 +2,17 @@
 
 **Nexa Core** is a web-based private messaging app built for simple, direct conversations. This repository contains the first web release, **v1.0.0**.
 
-> Nexa Core is currently a browser-based app. It is not yet a native Android APK or a Play Store release.
+> Nexa Core is available as a web app and an Android APK. It is not currently published on the Google Play Store.
 
 ## Live app
 
 **Open Nexa Core:** https://nareshkumarkushwaha382-hub.github.io/Nexa-Core-2/
+
+## Download Android app
+
+**[Open Android builds on GitHub Actions](https://github.com/nareshkumarkushwaha382-hub/Nexa-Core-2/actions/workflows/android-build.yml)** and select the latest successful run. In the run summary, download the `nexa-core-debug-apk` artifact and extract `app-debug.apk`.
+
+> GitHub Actions artifacts are temporary and expire after the retention period. The APK is currently distributed as a debug build, not a Play Store release.
 
 ## Features
 
@@ -72,7 +78,7 @@ The app expects the Supabase project to provide:
 
 Version **1.0.0** is the first web release and focuses on account sign-in, profile setup, user discovery, recent chats and one-to-one text messaging.
 
-Native Android packaging, group chats, media sharing, voice messages, push notifications and other advanced messaging features are not included in this release.
+Group chats, media sharing, voice messages, push notifications and other advanced messaging features are not included yet. The Android APK is built separately from the v1.0.0 web release.
 
 ## Support and contributions
 
@@ -80,4 +86,4 @@ This is an evolving project. Bugs and suggestions can be reported through the re
 
 ---
 
-**Nexa Core 2.0 · v1.0.0 · First Web Release**
+**Nexa Core 2.0 · v1.0.0 · Web Release + Android APK**
