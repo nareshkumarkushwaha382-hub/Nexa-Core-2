@@ -8,6 +8,7 @@ import {
 
 import { initUserSearch } from './search.js';
 import { getMyProfile, saveUsername } from './profile.js';
+import { initChat } from './chat.js';
 
 const authScreen = document.getElementById('auth-screen');
 const appScreen = document.getElementById('app-screen');
@@ -32,6 +33,8 @@ const usernameStatus = document.getElementById('username-status');
 const saveUsernameButton = document.getElementById('save-username-btn');
 
 let searchInitialized = false;
+let chatInitialized = false;
+let openConversation = null;
 let currentAuthUser = null;
 
 function showLogin(message = '') {
@@ -55,19 +58,9 @@ function openChat(user) {
   emptyChat.hidden = true;
   activeChat.hidden = false;
 
-  chatHeaderName.textContent =
-    user.display_name || user.username || 'Nexa User';
-
-  chatHeaderUsername.textContent =
-    user.username ? `@${user.username}` : '';
-
-  messagesContainer.replaceChildren();
-
-  const placeholder = document.createElement('p');
-  placeholder.className = 'muted-text';
-  placeholder.textContent = 'Conversation selected. Messages will appear here.';
-
-  messagesContainer.appendChild(placeholder);
+  if (openConversation) {
+    openConversation(user);
+  }
 }
 
 function showApp(user, profile) {
@@ -77,6 +70,11 @@ function showApp(user, profile) {
 
   currentUser.textContent =
     `${profile.display_name || user.email || 'Nexa User'} (@${profile.username})`;
+
+  if (!chatInitialized) {
+    openConversation = initChat(user.id);
+    chatInitialized = true;
+  }
 
   if (!searchInitialized) {
     initUserSearch(openChat);
