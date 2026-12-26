@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Nexa Core is a private, real-time messaging space.">
+  <title>Nexa Core</title>
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+  <main id="app">
+    <section id="auth-screen" class="auth-screen" aria-labelledby="brand-title">
+      <div class="auth-card">
+        <div class="brand-mark" aria-hidden="true">N</div>
+        <p class="eyebrow">PRIVATE MESSAGING</p>
+        <h1 id="brand-title">Nexa Core</h1>
+        <p class="auth-description">A calmer space for your conversations.</p>
+        <button id="google-login-btn" class="primary-button" type="button">
+          Continue with Google
+        </button>
+        <p id="auth-status" class="status-text" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="app-screen" class="app-screen" hidden>
+      <aside class="sidebar" aria-label="Conversations">
+        <header class="sidebar-header">
+          <div class="brand-lockup">
+            <div class="brand-mark brand-mark-small" aria-hidden="true">N</div>
+            <span>Nexa Core</span>
+          </div>
+          <button id="sign-out-btn" class="icon-button" type="button" aria-label="Sign out" title="Sign out">↗</button>
+        </header>
+        <label class="search-wrap" for="user-search-input">
+          <span aria-hidden="true">⌕</span>
+          <input id="user-search-input" type="search" placeholder="Find people" autocomplete="off">
+        </label>
+        <div id="conversations-list" class="conversations-list">
+          <p class="muted-text">Your conversations will appear here.</p>
+        </div>
+        <div id="current-user" class="current-user"></div>
+      </aside>
+
+      <section class="chat-panel" aria-label="Chat">
+        <div id="empty-chat" class="empty-chat">
+          <div class="empty-icon" aria-hidden="true">✦</div>
+          <h2>Your space, your conversations.</h2>
+          <p>Choose someone from the list to start chatting.</p>
+        </div>
+        <section id="active-chat" class="active-chat" hidden>
+          <header class="chat-header">
+            <div>
+              <h2 id="chat-header-name">Contact</h2>
+              <p id="chat-header-username"></p>
+            </div>
+          </header>
+          <div id="messages-container" class="messages-container" aria-live="polite"></div>
+          <form id="message-form" class="message-form">
+            <input id="message-input" type="text" maxlength="4000" placeholder="Write a message…" autocomplete="off" required>
+            <button class="primary-button send-button" type="submit">Send</button>
+          </form>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
