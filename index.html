@@ -23,6 +23,43 @@
       </div>
     </section>
 
+<section id="profile-setup-screen" class="auth-screen" hidden>
+  <div class="auth-card">
+    <div class="brand-mark">N</div>
+
+    <h1>Choose your username</h1>
+    <p>Your unique identity on Nexa Core.</p>
+
+    <form id="profile-setup-form">
+      <label for="username-input">Username</label>
+
+      <div class="username-field">
+        <span>@</span>
+        <input
+          id="username-input"
+          type="text"
+          placeholder="your_username"
+          minlength="3"
+          maxlength="20"
+          pattern="[a-zA-Z0-9_]{3,20}"
+          autocomplete="username"
+          required
+        />
+      </div>
+
+      <p id="username-status" aria-live="polite"></p>
+
+      <button
+        id="save-username-btn"
+        class="primary-button"
+        type="submit"
+      >
+        Continue
+      </button>
+    </form>
+  </div>
+</section>
+
     <section id="app-screen" class="app-screen" hidden>
       <aside class="sidebar" aria-label="Conversations">
         <header class="sidebar-header">
