@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1220">
+  <title>Chat | Nexa Core</title>
+  <link rel="icon" type="image/png" href="./nexa-logo.png">
+  <link rel="stylesheet" href="./src/styles.css?v=6">
+</head>
+<body class="chat-page-body">
+  <main class="chat-page">
+    <header class="chat-header chat-page-header">
+      <button id="back-to-chats" class="icon-button back-button" type="button" aria-label="Back to chats">←</button>
+      <div class="chat-page-person">
+        <h2 id="chat-header-name">Loading chat...</h2>
+        <p id="chat-header-username"></p>
+      </div>
+    </header>
+    <div id="chat-page-status" class="chat-page-status" role="status" aria-live="polite"></div>
+    <div id="messages-container" class="messages-container"></div>
+    <form id="message-form" class="message-form chat-page-form">
+      <input id="message-input" type="text" maxlength="4000" placeholder="Write a message…" autocomplete="off" required>
+      <button class="primary-button send-button" type="submit">Send</button>
+    </form>
+  </main>
+  <script type="module" src="./src/chat-page.js?v=1"></script>
+</body>
+</html>
