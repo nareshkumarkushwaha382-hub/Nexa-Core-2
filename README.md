@@ -10,9 +10,9 @@
 
 ## Download Android app
 
-**[Open Android builds on GitHub Actions](https://github.com/nareshkumarkushwaha382-hub/Nexa-Core-2/actions/workflows/android-build.yml)** and select the latest successful run. In the run summary, download the `nexa-core-debug-apk` artifact and extract `app-debug.apk`.
+**[Download Nexa Core for Android](https://github.com/nareshkumarkushwaha382-hub/Nexa-Core-2/releases/tag/v1.0.0)** from the Assets section of the latest release. Download the APK package and extract `app-debug.apk` before installing.
 
-> GitHub Actions artifacts are temporary and expire after the retention period. The APK is currently distributed as a debug build, not a Play Store release.
+> The Android app is currently distributed as a debug build, not a Play Store release.
 
 ## Features
 
