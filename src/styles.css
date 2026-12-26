@@ -413,3 +413,107 @@ button {
   margin: 0;
   border-radius: 12px;
 }
+
+
+/* WhatsApp-style chat home */
+.sidebar-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 26px 0 12px;
+}
+
+.sidebar-section-heading h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.new-chat-button {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 11px;
+  background: var(--surface-light);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.new-chat-button:hover {
+  border-color: var(--blue);
+  background: #1b3150;
+}
+
+.conversations-list {
+  min-height: 0;
+}
+
+.conversation-item {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+}
+
+.recent-chat-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 9px;
+  border: 0;
+  border-bottom: 1px solid #23334d80;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+}
+
+.recent-chat-item:hover {
+  background: var(--surface-light);
+}
+
+.recent-chat-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.recent-chat-top,
+.recent-chat-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.recent-chat-top strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+.recent-chat-time,
+.recent-chat-preview {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.recent-chat-preview {
+  display: block;
+  overflow: hidden;
+  margin-top: 5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+  .sidebar-section-heading {
+    margin: 18px 0 10px;
+  }
+
+  .sidebar {
+    min-height: 42vh;
+    max-height: 45vh;
+  }
+}
