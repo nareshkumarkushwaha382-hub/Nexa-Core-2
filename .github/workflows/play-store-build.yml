@@ -1,0 +1,110 @@
+name: Play Store AAB Preflight
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    name: Build unsigned Play Store bundle
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
+          accept-android-sdk-licenses: true
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build web assets
+        run: npm run build
+
+      - name: Create Android project
+        run: npx cap add android
+
+      - name: Generate Android launcher icons
+        run: |
+          npm run prepare:android-icons
+          npx capacitor-assets generate --android
+
+      - name: Configure OAuth deep link
+        run: node scripts/configure-android.js
+
+      - name: Sync Capacitor
+        run: npx cap sync android
+
+      - name: Set Play Store version and verify Android API
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          app_gradle = Path("android/app/build.gradle")
+          variables_gradle = Path("android/variables.gradle")
+
+          if not app_gradle.exists() or not variables_gradle.exists():
+              raise SystemExit("Expected Capacitor-generated Gradle files were not found.")
+
+          app_text = app_gradle.read_text()
+          variables_text = variables_gradle.read_text()
+
+          if not re.search(r"versionCode\\s+\\d+", app_text):
+              raise SystemExit("Could not locate versionCode in app/build.gradle.")
+          if not re.search(r'versionName\\s+["\\'][^"\\']+["\\']', app_text):
+              raise SystemExit("Could not locate versionName in app/build.gradle.")
+
+          app_text = re.sub(r"versionCode\\s+\\d+", "versionCode 1", app_text, count=1)
+          app_text = re.sub(r'versionName\\s+["\\'][^"\\']+["\\']', 'versionName "1.0.0"', app_text, count=1)
+          app_gradle.write_text(app_text)
+
+          match = re.search(r"targetSdkVersion\\s*[=: ]\\s*(\\d+)", variables_text)
+          if not match:
+              raise SystemExit("Could not determine targetSdkVersion from variables.gradle.")
+          target_sdk = int(match.group(1))
+          print(f"Generated target SDK: {target_sdk}")
+          if target_sdk < 36:
+              raise SystemExit(f"Google Play new-app target API requirement is 36; generated target is {target_sdk}.")
+
+          print("Application ID: com.nexacore.app")
+          print("Version name: 1.0.0")
+          print("Version code: 1")
+          PY
+
+      - name: Build unsigned Android App Bundle
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:bundleRelease
+
+      - name: Verify AAB output
+        run: |
+          test -s android/app/build/outputs/bundle/release/app-release.aab
+          ls -lh android/app/build/outputs/bundle/release/app-release.aab
+          echo "This is an unsigned preflight bundle. It is NOT ready for Play Console upload."
+
+      - name: Upload unsigned preflight bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexa-core-unsigned-aab-preflight
+          path: android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 7
