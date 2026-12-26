@@ -33,7 +33,7 @@ const usernameStatus = document.getElementById('username-status');
 const saveUsernameButton = document.getElementById('save-username-btn');
 
 let searchInitialized = false;
-let chatInitialized = false;
+let chatUserId = null;
 let openConversation = null;
 let currentAuthUser = null;
 
@@ -71,9 +71,9 @@ function showApp(user, profile) {
   currentUser.textContent =
     `${profile.display_name || user.email || 'Nexa User'} (@${profile.username})`;
 
-  if (!chatInitialized) {
+  if (chatUserId !== user.id) {
     openConversation = initChat(user.id);
-    chatInitialized = true;
+    chatUserId = user.id;
   }
 
   if (!searchInitialized) {
