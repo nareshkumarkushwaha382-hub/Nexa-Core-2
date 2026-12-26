@@ -41,6 +41,11 @@ jobs:
       - name: Create Android project
         run: npx cap add android
 
+      - name: Generate Android launcher icons
+        run: |
+          npm run prepare:android-icons
+          npx capacitor-assets generate --android
+
       - name: Configure OAuth deep link
         run: node scripts/configure-android.js
 
