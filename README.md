@@ -10,7 +10,7 @@
 
 ## Download Android app
 
-**[Download Nexa Core for Android](https://github.com/nareshkumarkushwaha382-hub/Nexa-Core-2/releases/tag/v1.0.0)** from the Assets section of the latest release. Download the APK package and extract `app-debug.apk` before installing.
+**[Download Nexa Core for Android](https://github.com/user-attachments/files/36863030/nexa-core-debug-apk.zip)**. The download is a ZIP package; extract `app-debug.apk` from it before installing.
 
 > The Android app is currently distributed as a debug build, not a Play Store release.
 
