@@ -574,3 +574,22 @@ button {
     padding: 12px 14px;
   }
 }
+
+
+/* Home screen contains only the chat list; conversations open on chat.html */
+.app-screen {
+  display: block;
+  min-height: 100vh;
+}
+.sidebar {
+  width: 100%;
+  min-height: 100vh;
+  max-height: none;
+  border-right: 0;
+}
+@media (max-width: 700px) {
+  .sidebar {
+    min-height: 100vh;
+    max-height: none;
+  }
+}
