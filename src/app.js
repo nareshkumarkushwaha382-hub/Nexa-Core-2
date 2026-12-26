@@ -1,9 +1,12 @@
+
 import {
   signInWithGoogle,
   getCurrentSession,
   onAuthChange,
   signOut
 } from './auth.js';
+
+import { initUserSearch } from './search.js';
 
 const authScreen = document.getElementById('auth-screen');
 const appScreen = document.getElementById('app-screen');
@@ -14,10 +17,41 @@ const logoutButton = document.getElementById('sign-out-btn');
 const authStatus = document.getElementById('auth-status');
 const currentUser = document.getElementById('current-user');
 
+const emptyChat = document.getElementById('empty-chat');
+const activeChat = document.getElementById('active-chat');
+
+const chatHeaderName = document.getElementById('chat-header-name');
+const chatHeaderUsername = document.getElementById('chat-header-username');
+const messagesContainer = document.getElementById('messages-container');
+
+let searchInitialized = false;
+let selectedUser = null;
+
 function showLogin(message = '') {
   authScreen.hidden = false;
   appScreen.hidden = true;
   authStatus.textContent = message;
+}
+
+function openChat(user) {
+  selectedUser = user;
+
+  emptyChat.hidden = true;
+  activeChat.hidden = false;
+
+  chatHeaderName.textContent =
+    user.display_name || user.username || 'Nexa User';
+
+  chatHeaderUsername.textContent =
+    user.username ? `@${user.username}` : '';
+
+  messagesContainer.replaceChildren();
+
+  const placeholder = document.createElement('p');
+  placeholder.className = 'muted-text';
+  placeholder.textContent = 'Conversation selected. Messages will appear here.';
+
+  messagesContainer.appendChild(placeholder);
 }
 
 function showApp(user) {
@@ -31,6 +65,11 @@ function showApp(user) {
     'Nexa User';
 
   currentUser.textContent = `Signed in as ${displayName}`;
+
+  if (!searchInitialized) {
+    initUserSearch(openChat);
+    searchInitialized = true;
+  }
 }
 
 loginButton.addEventListener('click', async () => {
@@ -50,6 +89,7 @@ logoutButton.addEventListener('click', async () => {
 
   try {
     await signOut();
+    selectedUser = null;
     showLogin();
   } catch (error) {
     console.error('Logout error:', error);
