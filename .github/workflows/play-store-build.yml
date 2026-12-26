@@ -67,16 +67,16 @@ jobs:
           app_text = app_gradle.read_text()
           variables_text = variables_gradle.read_text()
 
-          if not re.search(r"versionCode\\s+\\d+", app_text):
+          if not re.search(r"versionCode\s+\d+", app_text):
               raise SystemExit("Could not locate versionCode in app/build.gradle.")
-          if not re.search(r'versionName\\s+["\\'][^"\\']+["\\']', app_text):
+          if not re.search(r'versionName\s+["\'][^"\']+["\']', app_text):
               raise SystemExit("Could not locate versionName in app/build.gradle.")
 
-          app_text = re.sub(r"versionCode\\s+\\d+", "versionCode 1", app_text, count=1)
-          app_text = re.sub(r'versionName\\s+["\\'][^"\\']+["\\']', 'versionName "1.0.0"', app_text, count=1)
+          app_text = re.sub(r"versionCode\s+\d+", "versionCode 1", app_text, count=1)
+          app_text = re.sub(r'versionName\s+["\'][^"\']+["\']', 'versionName "1.0.0"', app_text, count=1)
           app_gradle.write_text(app_text)
 
-          match = re.search(r"targetSdkVersion\\s*[=: ]\\s*(\\d+)", variables_text)
+          match = re.search(r"targetSdkVersion\s*[=: ]\s*(\d+)", variables_text)
           if not match:
               raise SystemExit("Could not determine targetSdkVersion from variables.gradle.")
           target_sdk = int(match.group(1))
