@@ -70,12 +70,19 @@
           </div>
           <button id="sign-out-btn" class="icon-button" type="button" aria-label="Sign out" title="Sign out">↗</button>
         </header>
-        <label class="search-wrap" for="user-search-input">
+        <div class="sidebar-section-heading">
+          <h2 id="sidebar-title">Chats</h2>
+          <button id="new-chat-btn" class="new-chat-button" type="button" aria-expanded="false">＋ New chat</button>
+        </div>
+        <label id="search-wrap" class="search-wrap" for="user-search-input" hidden>
           <span aria-hidden="true">⌕</span>
           <input id="user-search-input" type="search" placeholder="Find people" autocomplete="off">
         </label>
-        <div id="conversations-list" class="conversations-list">
-          <p class="muted-text">Your conversations will appear here.</p>
+        <div id="recent-chats-list" class="conversations-list">
+          <p class="muted-text">Loading chats...</p>
+        </div>
+        <div id="conversations-list" class="conversations-list" hidden>
+          <p class="muted-text">Search for people to start a conversation.</p>
         </div>
         <div id="current-user" class="current-user"></div>
       </aside>
