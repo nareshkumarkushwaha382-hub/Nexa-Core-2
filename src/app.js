@@ -7,9 +7,11 @@ import {
 } from './auth.js';
 
 import { initUserSearch } from './search.js';
+import { getMyProfile, saveUsername } from './profile.js';
 
 const authScreen = document.getElementById('auth-screen');
 const appScreen = document.getElementById('app-screen');
+const profileSetupScreen = document.getElementById('profile-setup-screen');
 
 const loginButton = document.getElementById('google-login-btn');
 const logoutButton = document.getElementById('sign-out-btn');
@@ -24,18 +26,32 @@ const chatHeaderName = document.getElementById('chat-header-name');
 const chatHeaderUsername = document.getElementById('chat-header-username');
 const messagesContainer = document.getElementById('messages-container');
 
+const profileForm = document.getElementById('profile-setup-form');
+const usernameInput = document.getElementById('username-input');
+const usernameStatus = document.getElementById('username-status');
+const saveUsernameButton = document.getElementById('save-username-btn');
+
 let searchInitialized = false;
-let selectedUser = null;
+let currentAuthUser = null;
 
 function showLogin(message = '') {
   authScreen.hidden = false;
+  profileSetupScreen.hidden = true;
   appScreen.hidden = true;
   authStatus.textContent = message;
 }
 
-function openChat(user) {
-  selectedUser = user;
+function showProfileSetup(user) {
+  authScreen.hidden = true;
+  appScreen.hidden = true;
+  profileSetupScreen.hidden = false;
 
+  currentAuthUser = user;
+  usernameInput.value = '';
+  usernameStatus.textContent = '';
+}
+
+function openChat(user) {
   emptyChat.hidden = true;
   activeChat.hidden = false;
 
@@ -54,21 +70,35 @@ function openChat(user) {
   messagesContainer.appendChild(placeholder);
 }
 
-function showApp(user) {
+function showApp(user, profile) {
   authScreen.hidden = true;
+  profileSetupScreen.hidden = true;
   appScreen.hidden = false;
 
-  const displayName =
-    user.user_metadata?.full_name ||
-    user.user_metadata?.name ||
-    user.email ||
-    'Nexa User';
-
-  currentUser.textContent = `Signed in as ${displayName}`;
+  currentUser.textContent =
+    `${profile.display_name || user.email || 'Nexa User'} (@${profile.username})`;
 
   if (!searchInitialized) {
     initUserSearch(openChat);
     searchInitialized = true;
+  }
+}
+
+async function handleAuthenticatedUser(user) {
+  currentAuthUser = user;
+
+  try {
+    const profile = await getMyProfile(user.id);
+
+    if (!profile || !profile.username) {
+      showProfileSetup(user);
+      return;
+    }
+
+    showApp(user, profile);
+  } catch (error) {
+    console.error('Profile loading error:', error);
+    showLogin('Unable to load your profile. Please refresh.');
   }
 }
 
@@ -84,12 +114,39 @@ loginButton.addEventListener('click', async () => {
   }
 });
 
+profileForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  if (!currentAuthUser) return;
+
+  const username = usernameInput.value.trim().toLowerCase();
+
+  saveUsernameButton.disabled = true;
+  usernameStatus.textContent = 'Checking username...';
+
+  try {
+    await saveUsername(currentAuthUser, username);
+
+    const profile = await getMyProfile(currentAuthUser.id);
+
+    if (!profile || !profile.username) {
+      throw new Error('Profile could not be loaded.');
+    }
+
+    showApp(currentAuthUser, profile);
+  } catch (error) {
+    usernameStatus.textContent = error.message;
+  } finally {
+    saveUsernameButton.disabled = false;
+  }
+});
+
 logoutButton.addEventListener('click', async () => {
   logoutButton.disabled = true;
 
   try {
     await signOut();
-    selectedUser = null;
+    currentAuthUser = null;
     showLogin();
   } catch (error) {
     console.error('Logout error:', error);
@@ -100,8 +157,9 @@ logoutButton.addEventListener('click', async () => {
 
 onAuthChange((event, session) => {
   if (session?.user) {
-    showApp(session.user);
+    handleAuthenticatedUser(session.user);
   } else {
+    currentAuthUser = null;
     showLogin();
   }
 });
@@ -111,13 +169,13 @@ async function initializeApp() {
     const session = await getCurrentSession();
 
     if (session?.user) {
-      showApp(session.user);
+      await handleAuthenticatedUser(session.user);
     } else {
       showLogin();
     }
   } catch (error) {
-    showLogin('Unable to check login status. Please refresh.');
     console.error(error);
+    showLogin('Unable to check login status. Please refresh.');
   }
 }
 
