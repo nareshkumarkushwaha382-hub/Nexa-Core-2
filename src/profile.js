@@ -21,15 +21,14 @@ export async function saveUsername(user, username) {
     );
   }
 
-  const { data: existing, error: checkError } = await supabase
-    .from('profiles')
-    .select('id')
-    .eq('username', cleanUsername)
-    .maybeSingle();
+  const { data: available, error: checkError } =
+    await supabase.rpc('is_username_available', {
+      requested_username: cleanUsername
+    });
 
   if (checkError) throw checkError;
 
-  if (existing && existing.id !== user.id) {
+  if (!available) {
     throw new Error('This username is already taken.');
   }
 
