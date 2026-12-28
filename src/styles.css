@@ -639,7 +639,7 @@ button {
 /* Compact home-page Settings button */
 #open-settings-btn {
   display: inline-flex;
-  align-self: flex-start;
+  align-self: flex-end;
   align-items: center;
   width: auto;
   min-height: 34px;
