@@ -593,3 +593,44 @@ button {
     max-height: none;
   }
 }
+
+
+/* Account settings and destructive actions */
+.account-settings {
+  margin: 20px 0 0;
+  padding: 16px;
+  border: 1px solid #263b59;
+  border-radius: 14px;
+  background: #101c2d;
+}
+.account-settings h2 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+.account-settings p {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.danger-button {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #9f3e50;
+  border-radius: 9px;
+  background: #351b28;
+  color: #ffdce2;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.danger-button:hover {
+  background: #482131;
+}
+.danger-button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+.account-settings .status-text {
+  margin: 10px 0 0;
+}
