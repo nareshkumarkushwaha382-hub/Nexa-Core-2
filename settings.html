@@ -172,8 +172,8 @@
           <strong>Sign out</strong>
           <small>Sign out from this device</small>
         </div>
-        <button class="settings-action" onclick="window.location.href='./index.html'">
-          Back to app
+        <button id="settings-sign-out-btn" class="settings-action" type="button">
+          Sign out
         </button>
       </div>
 
@@ -194,6 +194,28 @@
     </p>
 
   </main>
+  <p id="settings-sign-out-status" role="status" aria-live="polite" style="text-align:center;color:var(--muted);font-size:12px"></p>
   <script type="module" src="./src/theme.js?v=1"></script>
+  <script type="module">
+    import { supabase } from './src/supabase.js';
+
+    const button = document.getElementById('settings-sign-out-btn');
+    const status = document.getElementById('settings-sign-out-status');
+
+    button.addEventListener('click', async () => {
+      button.disabled = true;
+      status.textContent = 'Signing out...';
+
+      try {
+        const { error } = await supabase.auth.signOut({ scope: 'local' });
+        if (error) throw error;
+        window.location.replace('./index.html?signed_out=1');
+      } catch (error) {
+        console.error('Sign out failed:', error);
+        status.textContent = error.message || 'Could not sign out. Please try again.';
+        button.disabled = false;
+      }
+    });
+  </script>
 </body>
 </html>
