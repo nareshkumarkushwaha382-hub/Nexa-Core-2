@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080e19">
+  <title>Settings | Nexa Core</title>
+  <link rel="stylesheet" href="./src/styles.css">
+  <style>
+    .settings-page {
+      width: 100%;
+      max-width: 760px;
+      margin: auto;
+      padding: 24px 18px 50px;
+    }
+
+    .settings-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .settings-header h1 {
+      margin: 0;
+      font-size: 25px;
+    }
+
+    .settings-back {
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 20px;
+    }
+
+    .settings-card {
+      margin-bottom: 18px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface);
+    }
+
+    .settings-card h2 {
+      margin: 0 0 6px;
+      font-size: 17px;
+    }
+
+    .settings-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .setting-row:last-child {
+      border-bottom: 0;
+    }
+
+    .setting-row strong {
+      font-size: 14px;
+    }
+
+    .setting-row small {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+    }
+
+    .settings-action {
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface-light);
+      color: var(--text);
+    }
+
+    .settings-action.danger {
+      border-color: #9f3e50;
+      color: #ffdce2;
+    }
+
+    @media (max-width: 480px) {
+      .settings-page {
+        padding: 18px 13px 40px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="settings-page">
+
+    <header class="settings-header">
+      <button class="settings-back"
+        onclick="history.back()" aria-label="Go back">←</button>
+      <div>
+        <h1>Settings</h1>
+        <small style="color:var(--muted)">Manage your Nexa Core</small>
+      </div>
+    </header>
+
+    <section class="settings-card">
+      <h2>Profile</h2>
+      <p>Manage your personal information.</p>
+
+      <div class="setting-row">
+        <div>
+          <strong>My Profile</strong>
+          <small>Username, name, bio and avatar</small>
+        </div>
+        <button class="settings-action" onclick="alert('Profile settings coming soon')">Open</button>
+      </div>
+    </section>
+
+    <section class="settings-card">
+      <h2>Appearance</h2>
+      <p>Customize your interface.</p>
+
+      <div class="setting-row">
+        <div>
+          <strong>Theme</strong>
+          <small>Choose your preferred appearance</small>
+        </div>
+        <span style="color:var(--blue)">Dark</span>
+      </div>
+    </section>
+
+    <section class="settings-card">
+      <h2>Notifications</h2>
+      <p>Manage your notification preferences.</p>
+
+      <div class="setting-row">
+        <div>
+          <strong>Message notifications</strong>
+          <small>Notification preferences</small>
+        </div>
+        <span style="color:var(--muted)">Coming soon</span>
+      </div>
+    </section>
+
+    <section class="settings-card">
+      <h2>Privacy & Security</h2>
+      <p>Manage your account security.</p>
+
+      <div class="setting-row">
+        <div>
+          <strong>Account security</strong>
+          <small>Google account authentication</small>
+        </div>
+        <span style="color:var(--blue)">Protected</span>
+      </div>
+    </section>
+
+    <section class="settings-card">
+      <h2>Account</h2>
+      <p>Manage your Nexa Core account.</p>
+
+      <div class="setting-row">
+        <div>
+          <strong>Sign out</strong>
+          <small>Sign out from this device</small>
+        </div>
+        <button class="settings-action" onclick="window.location.href='./index.html'">
+          Back to app
+        </button>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <strong>Delete account</strong>
+          <small>Permanently delete your account</small>
+        </div>
+        <button class="settings-action danger"
+          onclick="alert('Open account deletion from the app.')">
+          Delete
+        </button>
+      </div>
+    </section>
+
+    <p style="text-align:center;color:var(--muted);font-size:12px">
+      Nexa Core • Settings
+    </p>
+
+  </main>
+</body>
+</html>
