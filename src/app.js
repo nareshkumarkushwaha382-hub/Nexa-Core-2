@@ -254,7 +254,7 @@ deleteAccountButton.addEventListener('click', async () => {
 
     currentAuthUser = null;
     deleteAccountStatus.textContent = 'Account deleted.';
-    await signOut();
+    await supabase.auth.signOut({ scope: 'local' });
     showLogin('Your Nexa Core account has been deleted.');
   } catch (error) {
     console.error('Account deletion failed:', error);
