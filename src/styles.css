@@ -647,3 +647,138 @@ button {
   padding: 6px 11px;
   font-size: 12px;
 }
+
+
+/* Light appearance theme */
+body[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f6fc;
+  --surface: #ffffff;
+  --surface-light: #eaf0fa;
+  --border: #d3ddeb;
+  --blue: #246bd6;
+  --blue-hover: #1858b8;
+  --text: #17243a;
+  --muted: #5e6d82;
+}
+body[data-theme="light"] .auth-screen {
+  background: radial-gradient(circle at 50% 30%, #dceaff 0%, transparent 48%), var(--bg);
+}
+body[data-theme="light"] .auth-card,
+body[data-theme="light"] .account-settings {
+  background: var(--surface);
+  box-shadow: 0 16px 50px #243b5b12;
+}
+body[data-theme="light"] .chat-panel,
+body[data-theme="light"] .chat-page,
+body[data-theme="light"] .empty-chat {
+  background: radial-gradient(circle at 50% 50%, #e4edfc 0%, transparent 60%), var(--bg);
+}
+body[data-theme="light"] .message-bubble.sent {
+  background: #2869c8;
+  color: #fff;
+}
+body[data-theme="light"] .timestamp {
+  color: #e4edff;
+}
+body[data-theme="light"] .danger-button {
+  background: #fff0f2;
+  color: #9f263e;
+}
+body[data-theme="light"] .recent-chat-item {
+  border-bottom-color: #d3ddeb;
+}
+body[data-theme="light"] .recent-chat-item:hover,
+body[data-theme="light"] .conversation-item:hover,
+body[data-theme="light"] .conversation-item.active {
+  background: #eaf0fa;
+}
+
+/* Profile and bio pages */
+.content-page {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 22px 16px 48px;
+}
+.content-page-header {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 24px;
+}
+.content-page-header h1 {
+  margin: 0;
+  font-size: 25px;
+}
+.content-card {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.content-card label {
+  display: block;
+  margin: 16px 0 7px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.content-card input,
+.content-card textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  background: var(--surface-light);
+  color: var(--text);
+}
+.content-card textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+.content-card input:focus,
+.content-card textarea:focus {
+  border-color: var(--blue);
+}
+.content-card .primary-button {
+  width: 100%;
+  margin-top: 18px;
+}
+.profile-avatar-preview {
+  width: 88px;
+  height: 88px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface-light);
+  color: var(--blue);
+  font-size: 30px;
+  font-weight: 750;
+}
+.profile-avatar-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.theme-options {
+  display: flex;
+  gap: 8px;
+}
+.theme-options [aria-pressed="true"] {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: white;
+}
+.page-status {
+  min-height: 20px;
+  color: var(--muted);
+  font-size: 13px;
+}
+@media (max-width: 480px) {
+  .content-page { padding: 17px 13px 38px; }
+  .content-card { padding: 16px; }
+}
