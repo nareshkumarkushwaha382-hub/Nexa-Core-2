@@ -32,8 +32,9 @@ function renderMessage(message) {
   const timestamp = document.createElement('span');
   timestamp.className = 'timestamp';
   timestamp.textContent = new Date(message.created_at).toLocaleTimeString([], {
-    hour: '2-digit',
-    minute: '2-digit'
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true
   });
 
   bubble.append(content, timestamp);
