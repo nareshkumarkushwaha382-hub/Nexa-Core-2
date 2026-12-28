@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080e19">
   <title>Settings | Nexa Core</title>
-  <link rel="stylesheet" href="./src/styles.css">
+  <link rel="stylesheet" href="./src/styles.css?v=9">
   <style>
     .settings-page {
       width: 100%;
@@ -120,7 +120,7 @@
           <strong>My Profile</strong>
           <small>Username, name, bio and avatar</small>
         </div>
-        <button class="settings-action" onclick="alert('Profile settings coming soon')">Open</button>
+        <button class="settings-action" onclick="window.location.href='./profile.html'">Open</button>
       </div>
     </section>
 
@@ -133,7 +133,7 @@
           <strong>Theme</strong>
           <small>Choose your preferred appearance</small>
         </div>
-        <span style="color:var(--blue)">Dark</span>
+        <div class="theme-options" role="group" aria-label="Appearance theme"><button class="settings-action" type="button" data-theme-option="dark">Dark</button><button class="settings-action" type="button" data-theme-option="light">Light</button></div>
       </div>
     </section>
 
@@ -194,5 +194,6 @@
     </p>
 
   </main>
+  <script type="module" src="./src/theme.js?v=1"></script>
 </body>
 </html>
