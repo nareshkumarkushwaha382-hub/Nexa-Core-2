@@ -17,6 +17,8 @@ const profileSetupScreen = document.getElementById('profile-setup-screen');
 
 const loginButton = document.getElementById('google-login-btn');
 const logoutButton = document.getElementById('sign-out-btn');
+const deleteAccountButton = document.getElementById('delete-account-btn');
+const deleteAccountStatus = document.getElementById('delete-account-status');
 
 const authStatus = document.getElementById('auth-status');
 const currentUser = document.getElementById('current-user');
@@ -229,6 +231,36 @@ logoutButton.addEventListener('click', async () => {
     console.error('Logout error:', error);
   } finally {
     logoutButton.disabled = false;
+  }
+});
+
+deleteAccountButton.addEventListener('click', async () => {
+  if (!currentAuthUser) return;
+
+  const confirmed = window.confirm(
+    'Permanently delete your Nexa Core account, profile and messages? This cannot be undone.'
+  );
+  if (!confirmed) return;
+
+  deleteAccountButton.disabled = true;
+  deleteAccountStatus.textContent = 'Deleting your account...';
+
+  try {
+    const { error } = await supabase.functions.invoke('delete-account', {
+      method: 'POST'
+    });
+
+    if (error) throw error;
+
+    currentAuthUser = null;
+    deleteAccountStatus.textContent = 'Account deleted.';
+    await signOut();
+    showLogin('Your Nexa Core account has been deleted.');
+  } catch (error) {
+    console.error('Account deletion failed:', error);
+    deleteAccountStatus.textContent =
+      error.message || 'Account deletion failed. Please try again or contact support.';
+    deleteAccountButton.disabled = false;
   }
 });
 
