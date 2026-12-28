@@ -10,6 +10,23 @@ let currentUserId = null;
 let activeRecipientId = null;
 let activeChannel = null;
 let renderedMessages = new Set();
+let conversationClearKey = null;
+let conversationSettingsKey = null;
+let hiddenBefore = 0;
+
+export function clearCurrentConversationLocally() {
+  if (!conversationClearKey) return;
+  hiddenBefore = Date.now();
+  localStorage.setItem(conversationClearKey, String(hiddenBefore));
+  renderedMessages.clear();
+  messagesContainer.replaceChildren();
+}
+
+export function getCurrentConversationSettings() {
+  if (!conversationSettingsKey) return {};
+  try { return JSON.parse(localStorage.getItem(conversationSettingsKey) || '{}'); }
+  catch { return {}; }
+}
 
 function showNotice(text) {
   const notice = document.createElement('p');
@@ -20,6 +37,7 @@ function showNotice(text) {
 }
 
 function renderMessage(message) {
+  if (hiddenBefore && new Date(message.created_at).getTime() <= hiddenBefore) return;
   if (renderedMessages.has(String(message.id))) return;
   renderedMessages.add(String(message.id));
 
@@ -122,6 +140,9 @@ export function initChat(userId) {
     }
 
     activeRecipientId = user.id;
+    conversationClearKey = `nexa-clear-${currentUserId}-${user.id}`;
+    conversationSettingsKey = `nexa-chat-settings-${currentUserId}-${user.id}`;
+    hiddenBefore = Number(localStorage.getItem(conversationClearKey) || 0);
     renderedMessages.clear();
     messagesContainer.replaceChildren();
 
