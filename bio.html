@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1220">
+  <title>Bio | Nexa Core</title>
+  <link rel="icon" type="image/png" href="./nexa-logo.png">
+  <link rel="stylesheet" href="./src/styles.css?v=9">
+</head>
+<body>
+  <main class="content-page">
+    <header class="content-page-header">
+      <button class="icon-button back-button" type="button" onclick="history.back()" aria-label="Go back">←</button>
+      <div><h1>My Bio</h1><span style="color:var(--muted);font-size:13px">A little about you</span></div>
+    </header>
+    <section class="content-card">
+      <form id="bio-form">
+        <label for="bio-input">Bio</label>
+        <textarea id="bio-input" maxlength="160" placeholder="Write a short introduction about yourself..."></textarea>
+        <p id="bio-count" style="color:var(--muted);font-size:12px;text-align:right">0 / 160</p>
+        <button id="save-bio" class="primary-button" type="submit">Save bio</button>
+      </form>
+      <p class="page-status" id="bio-status" role="status" aria-live="polite"></p>
+      <a href="./profile.html" style="color:var(--blue)">← Back to profile</a>
+    </section>
+  </main>
+  <script type="module" src="./src/theme.js?v=1"></script>
+  <script type="module" src="./src/bio-page.js?v=1"></script>
+</body>
+</html>
