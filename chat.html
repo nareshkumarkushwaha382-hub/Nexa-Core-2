@@ -16,7 +16,28 @@
         <h2 id="chat-header-name">Loading chat...</h2>
         <p id="chat-header-username"></p>
       </div>
+      <button id="chat-settings-toggle" class="icon-button chat-settings-toggle" type="button" aria-label="Chat settings" aria-expanded="false">⚙</button>
     </header>
+    <section id="chat-settings-panel" class="chat-settings-panel" hidden>
+      <h3>Chat settings</h3>
+      <button id="clear-chat-btn" class="chat-setting-action danger-setting" type="button">Clear chat on this device</button>
+      <div class="chat-setting-group">
+        <label for="chat-wallpaper-url">Custom wallpaper image URL</label>
+        <input id="chat-wallpaper-url" type="url" placeholder="https://example.com/wallpaper.jpg">
+        <div class="chat-setting-buttons"><button id="apply-wallpaper-btn" class="chat-setting-action" type="button">Apply</button><button id="remove-wallpaper-btn" class="chat-setting-action" type="button">Remove</button></div>
+      </div>
+      <div class="chat-setting-group">
+        <span class="chat-setting-label">Chat theme</span>
+        <div class="chat-theme-options">
+          <button type="button" data-chat-theme="default">Default</button>
+          <button type="button" data-chat-theme="ocean">Ocean</button>
+          <button type="button" data-chat-theme="forest">Forest</button>
+          <button type="button" data-chat-theme="sunset">Sunset</button>
+          <button type="button" data-chat-theme="lavender">Lavender</button>
+        </div>
+      </div>
+      <p id="chat-settings-status" role="status" aria-live="polite"></p>
+    </section>
     <div id="chat-page-status" class="chat-page-status" role="status" aria-live="polite"></div>
     <div id="messages-container" class="messages-container"></div>
     <form id="message-form" class="message-form chat-page-form">
