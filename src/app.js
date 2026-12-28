@@ -78,7 +78,7 @@ function formatChatTime(value) {
   const date = new Date(value);
   const today = new Date();
   if (date.toDateString() === today.toDateString()) {
-    return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    return date.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', hour12: true });
   }
   return date.toLocaleDateString([], { day: 'numeric', month: 'short' });
 }
