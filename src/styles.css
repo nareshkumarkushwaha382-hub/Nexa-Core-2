@@ -634,3 +634,16 @@ button {
 .account-settings .status-text {
   margin: 10px 0 0;
 }
+
+
+/* Compact home-page Settings button */
+#open-settings-btn {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  width: auto;
+  min-height: 34px;
+  margin-top: 10px;
+  padding: 6px 11px;
+  font-size: 12px;
+}
