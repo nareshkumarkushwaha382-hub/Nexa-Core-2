@@ -142,9 +142,13 @@ jobs:
 
       - name: Build signed Android App Bundle
         working-directory: android
+        env:
+          UPLOAD_KEYSTORE_PASSWORD: ${{ secrets.UPLOAD_KEYSTORE_PASSWORD }}
+          UPLOAD_KEY_ALIAS: ${{ secrets.UPLOAD_KEY_ALIAS }}
+          UPLOAD_KEY_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
-          ./gradlew :app:bundleRelease
+          ./gradlew :app:bundleRelease --stacktrace
 
       - name: Verify signed AAB output
         run: |
