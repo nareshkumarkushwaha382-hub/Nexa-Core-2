@@ -1,4 +1,4 @@
-name: Play Store AAB Preflight
+name: Play Store Signed AAB Build
 
 on:
   workflow_dispatch:
@@ -7,8 +7,8 @@ permissions:
   contents: read
 
 jobs:
-  preflight:
-    name: Build unsigned Play Store bundle
+  release:
+    name: Build signed Play Store bundle
     runs-on: ubuntu-latest
 
     steps:
@@ -60,23 +60,21 @@ jobs:
 
           app_gradle = Path("android/app/build.gradle")
           variables_gradle = Path("android/variables.gradle")
-
           if not app_gradle.exists() or not variables_gradle.exists():
               raise SystemExit("Expected Capacitor-generated Gradle files were not found.")
 
           app_text = app_gradle.read_text()
           variables_text = variables_gradle.read_text()
-
-          if not re.search(r"versionCode\s+\d+", app_text):
+          if not re.search(r"versionCode\\s+\\d+", app_text):
               raise SystemExit("Could not locate versionCode in app/build.gradle.")
-          if not re.search(r'versionName\s+["\'][^"\']+["\']', app_text):
+          if not re.search(r'versionName\\s+["\\'][^"\\']+["\\']', app_text):
               raise SystemExit("Could not locate versionName in app/build.gradle.")
 
-          app_text = re.sub(r"versionCode\s+\d+", "versionCode 1", app_text, count=1)
-          app_text = re.sub(r'versionName\s+["\'][^"\']+["\']', 'versionName "1.0.0"', app_text, count=1)
+          app_text = re.sub(r"versionCode\\s+\\d+", "versionCode 1", app_text, count=1)
+          app_text = re.sub(r'versionName\\s+["\\'][^"\\']+["\\']', 'versionName "1.0.0"', app_text, count=1)
           app_gradle.write_text(app_text)
 
-          match = re.search(r"targetSdkVersion\s*[=: ]\s*(\d+)", variables_text)
+          match = re.search(r"targetSdkVersion\\s*[=: ]\\s*(\\d+)", variables_text)
           if not match:
               raise SystemExit("Could not determine targetSdkVersion from variables.gradle.")
           target_sdk = int(match.group(1))
@@ -89,22 +87,72 @@ jobs:
           print("Version code: 1")
           PY
 
-      - name: Build unsigned Android App Bundle
+      - name: Decode upload keystore
+        env:
+          UPLOAD_KEYSTORE_BASE64: ${{ secrets.UPLOAD_KEYSTORE_BASE64 }}
+        run: |
+          test -n "$UPLOAD_KEYSTORE_BASE64"
+          mkdir -p android/app
+          printf '%s' "$UPLOAD_KEYSTORE_BASE64" | base64 --decode > android/app/upload-key.jks
+          test -s android/app/upload-key.jks
+
+      - name: Configure Android release signing
+        env:
+          UPLOAD_KEYSTORE_PASSWORD: ${{ secrets.UPLOAD_KEYSTORE_PASSWORD }}
+          UPLOAD_KEY_ALIAS: ${{ secrets.UPLOAD_KEY_ALIAS }}
+          UPLOAD_KEY_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import os, re
+
+          path = Path("android/app/build.gradle")
+          text = path.read_text()
+          required = ["UPLOAD_KEYSTORE_PASSWORD", "UPLOAD_KEY_ALIAS", "UPLOAD_KEY_PASSWORD"]
+          missing = [name for name in required if not os.environ.get(name)]
+          if missing:
+              raise SystemExit("Missing required GitHub Actions signing secrets: " + ", ".join(missing))
+
+          if "signingConfigs {" in text:
+              raise SystemExit("Signing configuration already exists; refusing to duplicate it.")
+          signing = """    signingConfigs {
+                  release {
+                      storeFile file("upload-key.jks")
+                      storePassword System.getenv("UPLOAD_KEYSTORE_PASSWORD")
+                      keyAlias System.getenv("UPLOAD_KEY_ALIAS")
+                      keyPassword System.getenv("UPLOAD_KEY_PASSWORD")
+                  }
+              }
+
+          """
+          if not re.search(r"\\bbuildTypes\\s*\\{", text):
+              raise SystemExit("Could not locate buildTypes block in app/build.gradle.")
+          text = re.sub(r"(\\bbuildTypes\\s*\\{)", signing + r"\\1", text, count=1)
+          release_match = re.search(r"(\\brelease\\s*\\{)", text)
+          if not release_match:
+              raise SystemExit("Could not locate release build type in app/build.gradle.")
+          pos = release_match.end()
+          text = text[:pos] + "\\n            signingConfig signingConfigs.release" + text[pos:]
+          path.write_text(text)
+          print("Release signing configured.")
+          PY
+
+      - name: Build signed Android App Bundle
         working-directory: android
         run: |
           chmod +x gradlew
           ./gradlew :app:bundleRelease
 
-      - name: Verify AAB output
+      - name: Verify signed AAB output
         run: |
           test -s android/app/build/outputs/bundle/release/app-release.aab
           ls -lh android/app/build/outputs/bundle/release/app-release.aab
-          echo "This is an unsigned preflight bundle. It is NOT ready for Play Console upload."
+          jarsigner -verify android/app/build/outputs/bundle/release/app-release.aab
 
-      - name: Upload unsigned preflight bundle
+      - name: Upload signed Play Store bundle
         uses: actions/upload-artifact@v4
         with:
-          name: nexa-core-unsigned-aab-preflight
+          name: nexa-core-signed-aab
           path: android/app/build/outputs/bundle/release/app-release.aab
           if-no-files-found: error
           retention-days: 7
