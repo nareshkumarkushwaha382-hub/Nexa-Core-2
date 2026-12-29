@@ -7,7 +7,15 @@ const output = path.join(root, 'www');
 fs.rmSync(output, { recursive: true, force: true });
 fs.mkdirSync(output, { recursive: true });
 
-for (const file of ['index.html', 'chat.html', 'nexa-logo.png']) {
+// Copy every app page so Capacitor can open internal navigation routes.
+for (const file of [
+  'index.html',
+  'chat.html',
+  'settings.html',
+  'profile.html',
+  'bio.html',
+  'nexa-logo.png'
+]) {
   fs.copyFileSync(path.join(root, file), path.join(output, file));
 }
 
