@@ -128,10 +128,13 @@ jobs:
           if not re.search(r"\bbuildTypes\s*\{", text):
               raise SystemExit("Could not locate buildTypes block in app/build.gradle.")
           text = re.sub(r"(\bbuildTypes\s*\{)", signing + r"\1", text, count=1)
-          release_match = re.search(r"(\brelease\s*\{)", text)
+          build_types_match = re.search(r"\bbuildTypes\s*\{", text)
+          if not build_types_match:
+              raise SystemExit("Could not locate buildTypes block in app/build.gradle.")
+          release_match = re.search(r"\brelease\s*\{", text[build_types_match.end():])
           if not release_match:
               raise SystemExit("Could not locate release build type in app/build.gradle.")
-          pos = release_match.end()
+          pos = build_types_match.end() + release_match.end()
           text = text[:pos] + "\n            signingConfig signingConfigs.release" + text[pos:]
           path.write_text(text)
           print("Release signing configured.")
