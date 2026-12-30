@@ -14,7 +14,8 @@ for (const file of [
   'settings.html',
   'profile.html',
   'bio.html',
-  'nexa-logo.png'
+  'nexa-logo.png',
+  'nexa-app-icon.svg'
 ]) {
   fs.copyFileSync(path.join(root, file), path.join(output, file));
 }
